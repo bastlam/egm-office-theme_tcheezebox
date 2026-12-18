@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: theme
+      - name: Check out EGM Office (sprites.js, kit.js)
+        uses: actions/checkout@v4
+        with:
+          repository: bastlam/egm-vscode-copilot
+          path: egm-vscode-copilot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the tag matches package.json
+        working-directory: theme
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME, package.json $version"; exit 1; }
+      - name: Test the theme
+        working-directory: theme
+        env:
+          EGM_OFFICE_MEDIA: ${{ github.workspace }}/egm-vscode-copilot/office/media
+        run: node --test 'test/*.test.mjs'
+      - name: Build the VSIX
+        working-directory: theme
+        run: python tools/build_vsix.py
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: theme/dist/*.vsix
+      - name: Publish the release
+        working-directory: theme
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist/*.vsix --title "Thème Tcheezebox ${GITHUB_REF_NAME}" --notes "${notes:-Version ${GITHUB_REF_NAME}}"

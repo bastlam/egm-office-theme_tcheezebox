@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: theme
+      - name: Check out EGM Office (sprites.js, kit.js)
+        uses: actions/checkout@v4
+        with:
+          repository: bastlam/egm-vscode-copilot
+          path: egm-vscode-copilot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the theme
+        working-directory: theme
+        env:
+          EGM_OFFICE_MEDIA: ${{ github.workspace }}/egm-vscode-copilot/office/media
+        run: node --test 'test/*.test.mjs'
+      - name: Build the VSIX
+        working-directory: theme
+        run: python tools/build_vsix.py

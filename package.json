@@ -1,0 +1,39 @@
+{
+  "name": "egm-office-theme-tcheezebox",
+  "displayName": "EGM Office – Thème Tcheezebox",
+  "description": "Une soirée photobooth aux couleurs de Tcheezebox comme pièce d'EGM Office : logo, néon, mur de photos, tapis rouge et costumes de fête.",
+  "version": "1.0.0",
+  "publisher": "bastlam",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bastlam/egm-office-theme_tcheezebox.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "egmOffice": {
+    "themesApi": 1,
+    "themes": [
+      {
+        "id": "tcheezebox",
+        "file": "themes/tcheezebox.js",
+        "label": {
+          "en": "Tcheezebox",
+          "fr": "Tcheezebox",
+          "es": "Tcheezebox",
+          "de": "Tcheezebox"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "python tools/build_vsix.py"
+  }
+}
