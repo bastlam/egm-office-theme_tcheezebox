@@ -17,15 +17,15 @@ CONTENT_TYPES = {".json": "application/json", ".js": "application/javascript", "
 def extension_files():
     """The files shipped, keyed by their path in the extension: manifest, themes, README."""
     files = {"package.json": (ROOT / "package.json").read_bytes(), "README.md": (ROOT / "README.md").read_bytes()}
-    for path in sorted((ROOT / "themes").glob("*.js")):
-        files[f"themes/{path.name}"] = path.read_bytes()
+    for path in sorted((ROOT / "themes").rglob("*.js")):  # the pixel room, and its vector version in themes/vector/
+        files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
     return files
 
 
 def build(destination=None):
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     files = extension_files()
-    declared = {theme["file"] for theme in package["egmOffice"]["themes"]}
+    declared = {theme[key] for theme in package["egmOffice"]["themes"] for key in ("file", "vector") if key in theme}
     missing = declared - set(files)
     if missing:
         raise SystemExit(f"Declared theme files not found: {', '.join(sorted(missing))}")
