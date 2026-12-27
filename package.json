@@ -23,6 +23,7 @@
       {
         "id": "tcheezebox",
         "file": "themes/tcheezebox.js",
+        "vector": "themes/vector/tcheezebox.js",
         "label": {
           "en": "Tcheezebox",
           "fr": "Tcheezebox",
