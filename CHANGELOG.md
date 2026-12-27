@@ -1,9 +1,9 @@
 # Journal des modifications
 
-## Non publié
+## 1.1.0 — 2026-12-27
 
 - La pièce a sa version vectorielle (`themes/vector/tcheezebox.js`), dessinée quand le réglage
-  `egmOffice.renderer` d'EGM Office est sur « Vectoriel » :
+  `egmOffice.renderer` d'EGM Office est sur « Vectoriel » (EGM Office 0.58.0 ou plus récent) :
   le logo, le néon, le mur de photos, l'appareil aquarium, les costumes, et Willy en petit
   photobooth avec toutes ses animations.
 - Outils : `dev/vector.html` et `tools/vector-shots.mjs` (captures de jour, de nuit et des poses),
